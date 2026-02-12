@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>UrbanBite</title>
+
+  <!-- Bootstrap CDN -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+    }
+
+    /* HERO SECTION */
+    .hero {
+      background: url("https://picsum.photos/1400/600?restaurant") center/cover no-repeat;
+      min-height: 60vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      color: white;
+      padding: 20px;
+    }
+
+    .hero h1 {
+      font-size: 3rem;
+      font-weight: bold;
+    }
+
+    .hero p {
+      font-size: 1.2rem;
+    }
+
+    /* MOBILE HERO FIX */
+    @media (max-width: 768px) {
+      .hero h1 {
+        font-size: 2rem;
+      }
+      .hero p {
+        font-size: 1rem;
+      }
+    }
+
+    .error {
+      color: red;
+      font-size: 14px;
+    }
+
+    footer {
+      background: #111;
+      color: white;
+    }
+  </style>
+</head>
+
+<body>
+
+<!-- Header -->
+<div class="container py-3">
+  <div class="d-flex flex-column flex-md-row justify-content-between align-items-center">
+    <h2 class="text-danger mb-2 mb-md-0">UrbanBite</h2>
+    <button class="btn btn-danger">Login</button>
+  </div>
+</div>
+
+<!-- Navbar -->
+<nav class="navbar navbar-expand-lg navbar-dark bg-dark">
+  <div class="container">
+    <a class="navbar-brand" href="#">UrbanBite</a>
+
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navMenu">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+
+    <div class="collapse navbar-collapse" id="navMenu">
+      <ul class="navbar-nav ms-auto text-center">
+        <li class="nav-item"><a class="nav-link" href="#about">About</a></li>
+        <li class="nav-item"><a class="nav-link" href="#contact">Contact</a></li>
+      </ul>
+    </div>
+  </div>
+</nav>
+
+<!-- Hero Section -->
+<section class="hero">
+  <div>
+    <h1>Fresh Taste, Modern Style</h1>
+    <p>Experience the best flavors in town</p>
+    <button class="btn btn-warning btn-lg mt-3">Order Now</button>
+  </div>
+</section>
+
+<!-- About Section -->
+<section id="about" class="container py-5 text-center">
+  <h2 class="mb-4">About UrbanBite</h2>
+  <p class="mx-auto" style="max-width: 700px;">
+    UrbanBite offers premium quality food, cozy ambiance, and fast delivery.
+    We focus on hygiene, taste, and customer satisfaction to give you the best experience.
+  </p>
+</section>
+
+<!-- Contact Section -->
+<section id="contact" class="container py-5">
+  <h2 class="text-center mb-4">Contact Us</h2>
+
+  <div class="row justify-content-center">
+    <div class="col-lg-6 col-md-8 col-12">
+      <form id="contactForm" novalidate>
+
+        <div class="mb-3">
+          <input type="text" class="form-control" id="name" placeholder="Your Name">
+          <div class="error" id="nameError"></div>
+        </div>
+
+        <div class="mb-3">
+          <input type="email" class="form-control" id="email" placeholder="Your Email">
+          <div class="error" id="emailError"></div>
+        </div>
+
+        <div class="mb-3">
+          <textarea class="form-control" id="message" rows="4" placeholder="Your Message"></textarea>
+          <div class="error" id="messageError"></div>
+        </div>
+
+        <button type="submit" class="btn btn-danger w-100">Send Message</button>
+        <div class="mt-3 text-success text-center" id="successMessage"></div>
+
+      </form>
+    </div>
+  </div>
+</section>
+
+<!-- Footer -->
+<footer class="text-center py-4">
+  © 2026 UrbanBite. All rights reserved.
+</footer>
+
+<!-- Bootstrap JS -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+
+<!-- Form Validation -->
+<script>
+  const form = document.getElementById("contactForm");
+
+  form.addEventListener("submit", function (event) {
+    event.preventDefault();
+
+    let isValid = true;
+
+    const name = document.getElementById("name").value.trim();
+    const email = document.getElementById("email").value.trim();
+    const message = document.getElementById("message").value.trim();
+
+    const nameError = document.getElementById("nameError");
+    const emailError = document.getElementById("emailError");
+    const messageError = document.getElementById("messageError");
+    const successMessage = document.getElementById("successMessage");
+
+    nameError.textContent = "";
+    emailError.textContent = "";
+    messageError.textContent = "";
+    successMessage.textContent = "";
+
+    const emailPattern = /^[^ ]+@[^ ]+\.[a-z]{2,3}$/;
+
+    if (name === "") {
+      nameError.textContent = "Name is required";
+      isValid = false;
+    }
+
+    if (email === "") {
+      emailError.textContent = "Email is required";
+      isValid = false;
+    } else if (!email.match(emailPattern)) {
+      emailError.textContent = "Enter a valid email";
+      isValid = false;
+    }
+
+    if (message === "") {
+      messageError.textContent = "Message cannot be empty";
+      isValid = false;
+    }
+
+    if (isValid) {
+      successMessage.textContent = "Message sent successfully!";
+      form.reset();
+    }
+  });
+</script>
+
+</body>
+</html>
